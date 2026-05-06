@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.nudge.backend.module.word.mapper.WordMapper">
+
+    <select id="findByCondition" resultType="com.nudge.backend.module.word.entity.Word">
+        SELECT * FROM words
+        <where>
+            <if test="keyword != null and keyword != ''">
+                AND (spelling LIKE CONCAT('%', #{keyword}, '%') OR tags LIKE CONCAT('%', #{keyword}, '%'))
+            </if>
+            <if test="stage != null">
+                AND stage = #{stage}
+            </if>
+        </where>
+        ORDER BY spelling
+    </select>
+
+    <update id="update">
+        UPDATE words SET
+            spelling = #{spelling},
+            phonetic_uk = #{phoneticUk},
+            phonetic_us = #{phoneticUs},
+            meanings = #{meanings},
+            example_sentences = #{exampleSentences},
+            audio_uk_url = #{audioUkUrl},
+            audio_us_url = #{audioUsUrl},
+            tags = #{tags},
+            stage = #{stage},
+            easiness_factor = #{easinessFactor},
+            next_review_at = #{nextReviewAt},
+            updated_at = NOW()
+        WHERE id = #{id}
+    </update>
+
+    <select id="findByIds" resultType="com.nudge.backend.module.word.entity.Word">
+        SELECT * FROM words
+        WHERE id IN
+        <foreach collection="ids" item="id" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </select>
+
+    <insert id="batchInsert">
+        INSERT INTO words (spelling, phonetic_uk, phonetic_us, meanings, example_sentences,
+            audio_uk_url, audio_us_url, tags, stage, easiness_factor)
+        VALUES
+        <foreach collection="list" item="w" separator=",">
+            (#{w.spelling}, #{w.phoneticUk}, #{w.phoneticUs}, #{w.meanings}, #{w.exampleSentences},
+             #{w.audioUkUrl}, #{w.audioUsUrl}, #{w.tags}, #{w.stage}, #{w.easinessFactor})
+        </foreach>
+    </insert>
+</mapper>

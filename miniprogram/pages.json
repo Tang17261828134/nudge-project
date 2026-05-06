@@ -1,0 +1,171 @@
+{
+  "pages": [
+    {
+      "path": "pages/home/index",
+      "style": {
+        "navigationBarTitleText": "Nudge 单词记忆",
+        "navigationBarBackgroundColor": "#667eea",
+        "navigationBarTextStyle": "white",
+        "enablePullDownRefresh": true,
+        "backgroundColor": "#f5f7fa",
+        "navigationBar": {
+          "style": "default",
+          "type": "default"
+        }
+      }
+    },
+    {
+      "path": "pages/login/index",
+      "style": {
+        "navigationBarTitleText": "登录",
+        "navigationBarBackgroundColor": "#667eea",
+        "navigationBarTextStyle": "white",
+        "navigationBar": {
+          "style": "default",
+          "type": "default"
+        }
+      }
+    },
+    {
+      "path": "pages/wordbook/index",
+      "style": {
+        "navigationBarTitleText": "词书",
+        "navigationBarBackgroundColor": "#667eea",
+        "navigationBarTextStyle": "white",
+        "enablePullDownRefresh": true,
+        "navigationBar": {
+          "style": "default",
+          "type": "default"
+        }
+      }
+    },
+    {
+      "path": "pages/wordbook/detail",
+      "style": {
+        "navigationBarTitleText": "词书详情",
+        "navigationBarBackgroundColor": "#667eea",
+        "navigationBarTextStyle": "white",
+        "navigationBar": {
+          "style": "default",
+          "type": "default"
+        }
+      }
+    },
+    {
+      "path": "pages/word-detail/index",
+      "style": {
+        "navigationBarTitleText": "单词详情",
+        "navigationBarBackgroundColor": "#667eea",
+        "navigationBarTextStyle": "white",
+        "navigationBar": {
+          "style": "default",
+          "type": "default"
+        }
+      }
+    },
+    {
+      "path": "pages/learning/index",
+      "style": {
+        "navigationBarTitleText": "学习中",
+        "navigationBarBackgroundColor": "#667eea",
+        "navigationBarTextStyle": "white",
+        "navigationBar": {
+          "style": "default",
+          "type": "default"
+        }
+      }
+    },
+    {
+      "path": "pages/user/index",
+      "style": {
+        "navigationBarTitleText": "我的",
+        "navigationBarBackgroundColor": "#667eea",
+        "navigationBarTextStyle": "white",
+        "enablePullDownRefresh": true,
+        "navigationBar": {
+          "style": "default",
+          "type": "default"
+        }
+      }
+    },
+    {
+      "path": "pages/user/settings",
+      "style": {
+        "navigationBarTitleText": "学习设置",
+        "navigationBarBackgroundColor": "#667eea",
+        "navigationBarTextStyle": "white",
+        "navigationBar": {
+          "style": "default",
+          "type": "default"
+        }
+      }
+    },
+    {
+      "path": "pages/user/achievement",
+      "style": {
+        "navigationBarTitleText": "成就系统",
+        "navigationBarBackgroundColor": "#667eea",
+        "navigationBarTextStyle": "white",
+        "navigationBar": {
+          "style": "default",
+          "type": "default"
+        }
+      }
+    },
+    {
+      "path": "pages/user/feedback",
+      "style": {
+        "navigationBarTitleText": "意见反馈",
+        "navigationBarBackgroundColor": "#667eea",
+        "navigationBarTextStyle": "white",
+        "navigationBar": {
+          "style": "default",
+          "type": "default"
+        }
+      }
+    },
+    {
+      "path": "pages/user/statistics",
+      "style": {
+        "navigationBarTitleText": "学习统计",
+        "navigationBarBackgroundColor": "#667eea",
+        "navigationBarTextStyle": "white",
+        "navigationBar": {
+          "style": "default",
+          "type": "default"
+        }
+      }
+    }
+  ],
+  "globalStyle": {
+    "navigationBarTextStyle": "white",
+    "navigationBarTitleText": "Nudge",
+    "navigationBarBackgroundColor": "#667eea",
+    "backgroundColor": "#f5f7fa",
+    "navigationBar": {
+      "style": "default",
+      "type": "default"
+    }
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#667eea",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/home/index",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/wordbook/index",
+        "text": "词书"
+      },
+      {
+        "pagePath": "pages/user/index",
+        "text": "我的"
+      }
+    ]
+  },
+  "uniIdRouter": {}
+}

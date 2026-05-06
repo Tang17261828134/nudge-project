@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.nudge.backend.module.word.mapper.WordBookItemMapper">
+
+    <insert id="batchInsert">
+        INSERT INTO word_book_items (word_book_id, word_id, sort_order)
+        VALUES
+        <foreach collection="list" item="item" separator=",">
+            (#{item.wordBookId}, #{item.wordId}, #{item.sortOrder})
+        </foreach>
+    </insert>
+
+    <select id="findByBookIdWithPage" resultType="com.nudge.backend.module.word.entity.WordBookItem">
+        SELECT * FROM word_book_items
+        WHERE word_book_id = #{bookId}
+        ORDER BY sort_order
+        LIMIT #{offset}, #{limit}
+    </select>
+</mapper>

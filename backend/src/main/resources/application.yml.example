@@ -1,0 +1,76 @@
+server:
+  port: 8080
+  tomcat:
+    max-http-form-post-size: 10MB
+    max-http-header-size: 20MB
+
+spring:
+  profiles:
+    active: dev
+
+  application:
+    name: nudge-backend
+
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 10MB
+
+  http:
+    encoding:
+      charset: UTF-8
+      force: true
+      force-request: true
+
+  # MySQL — 使用前请修改为你的数据库连接信息
+  datasource:
+    url: jdbc:mysql://localhost:3306/nudge?useUnicode=true&characterEncoding=UTF-8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&allowMultiQueries=true
+    username: root
+    password: your_password_here
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  # Jackson
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: Asia/Shanghai
+    default-property-inclusion: non_null
+
+# MyBatis
+mybatis:
+  mapper-locations: classpath:mapper/**/*.xml
+  type-aliases-package: com.nudge.backend.module.*.entity
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+# PageHelper
+pagehelper:
+  helper-dialect: mysql
+  reasonable: true
+  support-methods-arguments: true
+
+# JWT — 生产环境请更换为随机强密钥
+jwt:
+  secret: your_jwt_secret_here_change_in_production
+  user-expiration: 604800000    # 7 days in ms
+  admin-expiration: 7200000     # 2 hours in ms
+  refresh-expiration: 2592000000 # 30 days in ms
+
+# SMS (placeholder config)
+sms:
+  code-length: 6
+  expire-minutes: 5
+  rate-limit-seconds: 60
+
+# Logging
+logging:
+  level:
+    com.nudge.backend: debug
+    org.springframework.security: info
+
+# Springdoc
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.nudge.backend.module.learning.mapper.UserWordStatusMapper">
+
+    <update id="update">
+        UPDATE user_word_status SET
+            mastery_level = #{masteryLevel},
+            easiness_factor = #{easinessFactor},
+            interval_days = #{intervalDays},
+            repetitions = #{repetitions},
+            next_review_date = #{nextReviewDate},
+            last_review_date = #{lastReviewDate},
+            total_reviews = #{totalReviews},
+            correct_count = #{correctCount},
+            wrong_count = #{wrongCount},
+            updated_at = NOW()
+        WHERE id = #{id}
+    </update>
+</mapper>

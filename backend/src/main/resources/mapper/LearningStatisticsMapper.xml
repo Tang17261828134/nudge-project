@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.nudge.backend.module.stats.mapper.LearningStatisticsMapper">
+
+    <update id="update">
+        UPDATE learning_statistics SET
+            total_words_learned = #{totalWordsLearned},
+            total_words_mastered = #{totalWordsMastered},
+            total_study_days = #{totalStudyDays},
+            current_streak = #{currentStreak},
+            longest_streak = #{longestStreak},
+            total_study_seconds = #{totalStudySeconds},
+            last_study_date = #{lastStudyDate}
+        WHERE id = #{id}
+    </update>
+</mapper>
